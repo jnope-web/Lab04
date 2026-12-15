@@ -1,0 +1,11 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'15px','primaryColor':'#e8f0fe','primaryBorderColor':'#1a56db','lineColor':'#374151'}}}%%
+flowchart LR
+    C(["contador c3..c0"]) --> X["xnor por bit<br/>i_k = c_k ≡ d_k"]
+    D(["duty d3..d0"]) --> X
+    C --> M["not + and por bit<br/>m_k = ¬c_k · d_k"]
+    D --> M
+    X --> T["and de términos<br/>i3·m2 · i3·i2·m1 · i3·i2·i1·m0"]
+    M --> T
+    M -- "m3" --> O(("OR"))
+    T --> O
+    O --> P(["PWM = (contador &lt; duty)"])

@@ -1,0 +1,24 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'18px','primaryColor':'#e8f0fe','primaryBorderColor':'#1a56db','lineColor':'#374151','primaryTextColor':'#111827'}}}%%
+stateDiagram-v2
+    direction LR
+    [*] --> S0 : rst = 1
+    S0: S0 · nada
+    S0: Y = 0
+    S1: S1 · "1"
+    S1: Y = 0
+    S2: S2 · "10"
+    S2: Y = 0
+    S3: S3 · "101"
+    S3: Y = 0
+    S4: S4 · "1011"
+    S4: Y = 1
+    S0 --> S0 : 0
+    S0 --> S1 : 1
+    S1 --> S1 : 1
+    S1 --> S2 : 0
+    S2 --> S0 : 0
+    S2 --> S3 : 1
+    S3 --> S2 : 0
+    S3 --> S4 : 1
+    S4 --> S2 : 0
+    S4 --> S1 : 1

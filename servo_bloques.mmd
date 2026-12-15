@@ -1,0 +1,11 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'16px','primaryColor':'#e8f0fe','primaryBorderColor':'#1a56db','lineColor':'#374151'}}}%%
+flowchart TB
+    CLK(["clk 50 MHz"]) --> CNT["contador de periodo<br/>20 bits<br/>0 a 999 999"]
+    CNT -- "contador[19:0]" --> CR["comparador de reinicio<br/>contador == 999 999"]
+    CR -- "fin_periodo" --> CNT
+    CR -- "fin_periodo<br/>(habilita carga)" --> REG["registro del ancho<br/>carga cada 20 ms"]
+    SW(["posicion[3:0]<br/>interruptores 1 a 4"]) --> COD["codificador_servo<br/>tabla: 4 bits → ciclos"]
+    COD -- "ancho" --> REG
+    REG -- "ancho_actual" --> CP["comparador de PWM<br/>contador &lt; ancho_actual"]
+    CNT -- "contador[19:0]" --> CP
+    CP -- "pwm" --> OUT(["PIN_74<br/>señal del servo"])

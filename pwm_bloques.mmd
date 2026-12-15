@@ -1,0 +1,8 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'16px','primaryColor':'#e8f0fe','primaryBorderColor':'#1a56db','lineColor':'#374151'}}}%%
+flowchart LR
+    CLK(["clk<br/>50 MHz"]) --> DIV["divisor_frecuencia<br/>LIMITE = 2500"]
+    DIV -- "clk_div<br/>10 kHz" --> CNT["contador4bit<br/>0 → 15 → 0<br/>reinicio síncrono"]
+    CNT -- "contador[3:0]" --> CMP["comparador4bit<br/>(estructural)<br/>contador &lt; duty"]
+    SWD(["switches[3:0]<br/>= duty"]) -- "duty[3:0]" --> CMP
+    SWR(["switches[4]<br/>reinicio"]) --> CNT
+    CMP -- "PWM<br/>625 Hz" --> LED(["LED<br/>verde + L1"])

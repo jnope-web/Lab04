@@ -1,0 +1,19 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'16px','primaryColor':'#e8f0fe','primaryBorderColor':'#1a56db','lineColor':'#374151'}}}%%
+flowchart TB
+    CLK(["clk<br/>50 MHz<br/>PIN_23"]) --> DIV["divisor_frecuencia<br/>LIMITE = 50 000 000<br/>contador de 26 bits"]
+    DIV -- "clk_div = 0,5 Hz" --> FSM
+    SW1(["Interruptor 1<br/>PIN_54"]) --> N1["NOT<br/>(DIP activo en 0)"]
+    N1 -- "entrada" --> FSM
+    SW2(["DIP de 2<br/>PIN_72"]) --> N2["NOT"]
+    N2 -- "rst (asíncrono)" --> FSM
+    subgraph DET ["detector_1011"]
+        direction TB
+        FSM["FSM de Moore<br/>S0 · S1 · S2 · S3 · S4"] -- "estado == S4" --> OR(("OR"))
+        FSM -- "estado == S4" --> FF["flip-flop<br/>segundo_pulso"]
+        FF --> OR
+    end
+    OR -- "led" --> NL["NOT<br/>(L1 enciende con 0)"]
+    NL --> L1(["L1 · PIN_3"])
+    OR -- "led (sin negar)" --> LV(["LED verde<br/>PIN_74"])
+    N1 -. "apoyo" .-> L2(["L2 · PIN_7"])
+    DIV -. "apoyo" .-> L4(["L4 · PIN_11"])
