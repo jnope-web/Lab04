@@ -1,0 +1,51 @@
+# ============================================================
+# Proyecto servo - Laboratorio 4, parte B
+# Tarjeta: CoreEP4CE6 sobre DVK601 (EP4CE6E22C8)
+# Los pines son los del montaje del lab 2, para no mover cables.
+# Los dejamos aqui para no asignarlos a mano en el Pin Planner.
+# ============================================================
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY top_servo
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+
+set_global_assignment -name VERILOG_FILE codificador_servo.v
+set_global_assignment -name VERILOG_FILE servo_pwm.v
+set_global_assignment -name VERILOG_FILE top_servo.v
+
+# Reloj de 50 MHz de la Core
+set_location_assignment PIN_23 -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+
+# Interruptores 1 a 4 del DIP de 8 -> posicion
+set_location_assignment PIN_54 -to sw_pos[0]
+set_location_assignment PIN_51 -to sw_pos[1]
+set_location_assignment PIN_50 -to sw_pos[2]
+set_location_assignment PIN_59 -to sw_pos[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw_pos[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw_pos[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw_pos[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw_pos[3]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to sw_pos[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to sw_pos[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to sw_pos[2]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to sw_pos[3]
+
+# Senal del servo: el mismo pin del LED verde del lab 2.
+# El cable naranja del servo va en la fila donde este cable llega
+# a la resistencia de 330 ohm.
+set_location_assignment PIN_74 -to servo
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to servo
+
+# LEDs L1..L4 de la Core (muestran la posicion en binario)
+set_location_assignment PIN_3 -to led[0]
+set_location_assignment PIN_7 -to led[1]
+set_location_assignment PIN_10 -to led[2]
+set_location_assignment PIN_11 -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
