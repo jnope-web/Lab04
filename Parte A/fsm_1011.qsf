@@ -1,0 +1,45 @@
+# ============================================================
+# Proyecto fsm_1011 - Laboratorio 4, parte A
+# Tarjeta: CoreEP4CE6 sobre DVK601 (EP4CE6E22C8)
+# Los pines son los del montaje del lab 2, para no mover cables.
+# Los dejamos aqui para no asignarlos a mano en el Pin Planner.
+# ============================================================
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY top_detector
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+
+set_global_assignment -name VERILOG_FILE divisor_frecuencia.v
+set_global_assignment -name VERILOG_FILE detector_1011.v
+set_global_assignment -name VERILOG_FILE top_detector.v
+
+# Reloj de 50 MHz de la Core
+set_location_assignment PIN_23 -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+
+# Interruptor 1 del DIP de 8 -> entrada de la FSM
+set_location_assignment PIN_54 -to sw_entrada
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw_entrada
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to sw_entrada
+
+# Interruptor del DIP de 2 -> reinicio
+set_location_assignment PIN_72 -to sw_reset
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw_reset
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to sw_reset
+
+# LEDs L1..L4 de la Core
+set_location_assignment PIN_3 -to led[0]
+set_location_assignment PIN_7 -to led[1]
+set_location_assignment PIN_10 -to led[2]
+set_location_assignment PIN_11 -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
+
+# LED verde con su resistencia de 330 ohm (montaje del lab 2)
+set_location_assignment PIN_74 -to led_verde
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led_verde

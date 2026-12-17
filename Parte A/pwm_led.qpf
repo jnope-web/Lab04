@@ -1,0 +1,6 @@
+QUARTUS_VERSION = "25.1"
+DATE = "23:30:00  December 09, 2026"
+
+# Revisions
+
+PROJECT_REVISION = "pwm_led"
