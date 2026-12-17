@@ -147,6 +147,11 @@ stateDiagram-v2
 ```
 <p align="center"><em>Figura 1. Diagrama de estados de la FSM de Moore. La salida Y está dentro de cada estado y las etiquetas de las flechas son el valor de la entrada.</em></p>
 
+<p align="center">
+  <img src="diagrama_estados_fsm.png" alt="Diagrama de estados del detector 1011 con las salidas y el código del LED" width="900">
+</p>
+<p align="center"><em>Figura 2. Versión dibujada del diagrama de estados del detector <code>1011</code>: cada flecha lleva el valor de la entrada leída en el flanco de subida del reloj (0,5 Hz en la tarjeta), S4 es el estado de detección (<code>led = 1</code>) y abajo está el código que alarga el LED a dos pulsos.</em></p>
+
 La secuencia "feliz" es el camino `S0 → S1 → S2 → S3 → S4` con las entradas `1`, `0`, `1`, `1`. Todas las demás flechas son **regresos**: para cada uno nos preguntamos qué parte de `1011` nos sirve después del bit nuevo. Por ejemplo, en S3 llevamos `101`; si llega un 0 queda `1010`, y el final `10` sigue sirviendo, entonces volvemos a S2 y no a S0.
 
 | Regreso | Por qué |
@@ -203,7 +208,7 @@ flowchart TB
     N1 -. "apoyo" .-> L2(["L2 · PIN_7"])
     DIV -. "apoyo" .-> L4(["L4 · PIN_11"])
 ```
-<p align="center"><em>Figura 2. Diagrama de bloques de la FSM en la tarjeta: divisor de frecuencia, negación de las entradas (lógica negativa), detector con su flip-flop de segundo pulso y salidas a L1 y al LED verde.</em></p>
+<p align="center"><em>Figura 3. Diagrama de bloques de la FSM en la tarjeta: divisor de frecuencia, negación de las entradas (lógica negativa), detector con su flip-flop de segundo pulso y salidas a L1 y al LED verde.</em></p>
 
 ### Simulación
 
@@ -245,7 +250,7 @@ Qué se comprueba en la tabla:
 <p align="center">
   <img src="sim_detector_1011.png" alt="Simulación en GTKWave del detector 1011" width="900">
 </p>
-<p align="center"><em>Figura 3. Captura de GTKWave del testbench de la FSM. <code>bits</code> = 5B35C, <code>pulso</code> cuenta de 1 a 20, <code>detecciones</code> pasa de 0 a 3 y <code>led</code> sube en los pulsos 5, 8 y 17 durante dos ciclos de reloj.</em></p>
+<p align="center"><em>Figura 4. Captura de GTKWave del testbench de la FSM. <code>bits</code> = 5B35C, <code>pulso</code> cuenta de 1 a 20, <code>detecciones</code> pasa de 0 a 3 y <code>led</code> sube en los pulsos 5, 8 y 17 durante dos ciclos de reloj.</em></p>
 
 ### En la tarjeta
 
@@ -262,7 +267,7 @@ En la prueba se pone el bit con el interruptor 1 y se espera a que L4 encienda (
 <p align="center">
   <img src="montaje_fsm.png" alt="Montaje físico de la FSM en la CoreEP4CE6 sobre protoboard" width="300">
 </p>
-<p align="center"><em>Figura 4. Montaje de la FSM sobre la CoreEP4CE6/DVK601. El LED verde (abajo) se enciende cuando se detecta 1011.</em></p>
+<p align="center"><em>Figura 5. Montaje de la FSM sobre la CoreEP4CE6/DVK601. El LED verde (abajo) se enciende cuando se detecta 1011.</em></p>
 
 ---
 
@@ -279,7 +284,7 @@ flowchart LR
     SWR(["switches[4]<br/>reinicio"]) --> CNT
     CMP -- "PWM<br/>625 Hz" --> LED(["LED<br/>verde + L1"])
 ```
-<p align="center"><em>Figura 5. Arquitectura del generador PWM: divisor de frecuencia, contador de 4 bits y comparador estructural. <code>switches[3:0]</code> fija el duty y <code>switches[4]</code> reinicia el contador.</em></p>
+<p align="center"><em>Figura 6. Arquitectura del generador PWM: divisor de frecuencia, contador de 4 bits y comparador estructural. <code>switches[3:0]</code> fija el duty y <code>switches[4]</code> reinicia el contador.</em></p>
 
 Versión en texto, con la interfaz de la guía:
 
@@ -320,7 +325,7 @@ flowchart LR
     T --> O
     O --> P(["PWM = (contador #lt; duty)"])
 ```
-<p align="center"><em>Figura 6. Estructura del comparador: un <code>xnor</code> por bit para saber si son iguales, <code>not</code> + <code>and</code> por bit para saber si el contador es menor, y una compuerta <code>or</code> que reúne los cuatro casos.</em></p>
+<p align="center"><em>Figura 7. Estructura del comparador: un <code>xnor</code> por bit para saber si son iguales, <code>not</code> + <code>and</code> por bit para saber si el contador es menor, y una compuerta <code>or</code> que reúne los cuatro casos.</em></p>
 
 La expresión se lee de izquierda a derecha como "el contador es menor que el duty si":
 
@@ -376,7 +381,7 @@ pos. 15  (2,0 ms)  ████____________________________________████_
                    |<------------- 20 ms ------------->|<------------- 20 ms ------------->|
 * 1,533 ms en el diseño; se dibuja con 1,5 ms por la resolución del dibujo.
 ```
-<p align="center"><em>Figura 7. Arriba: PWM del LED para duty = 4, 8 y 12 (dos periodos de 1,6 ms). Abajo: señal del servo para las posiciones 0, 8 y 15 (dos periodos de 20 ms). Es una ilustración de los valores calculados, no una medición.</em></p>
+<p align="center"><em>Figura 8. Arriba: PWM del LED para duty = 4, 8 y 12 (dos periodos de 1,6 ms). Abajo: señal del servo para las posiciones 0, 8 y 15 (dos periodos de 20 ms). Es una ilustración de los valores calculados, no una medición.</em></p>
 
 ### Simulación
 
@@ -399,7 +404,7 @@ Todos los valores dan lo esperado. Con el reinicio activo el contador se queda e
 <p align="center">
   <img src="sim_generador_pwm.png" alt="Simulación en GTKWave del generador PWM" width="900">
 </p>
-<p align="center"><em>Figura 8. Captura de GTKWave del testbench del PWM. <code>k</code> es el valor de duty que se está probando, <code>n</code> cuenta los ciclos de reloj de la ventana de medición (llega a 256) y <code>alto</code> acumula los ciclos con <code>LED</code> en 1.</em></p>
+<p align="center"><em>Figura 9. Captura de GTKWave del testbench del PWM. <code>k</code> es el valor de duty que se está probando, <code>n</code> cuenta los ciclos de reloj de la ventana de medición (llega a 256) y <code>alto</code> acumula los ciclos con <code>LED</code> en 1.</em></p>
 
 ### En la tarjeta
 
@@ -408,7 +413,7 @@ Con los interruptores 1 a 4 (el 1 es el bit menos significativo) cambia el brill
 <p align="center">
   <img src="montaje_pwm_led.png" alt="Montaje físico del PWM para el LED" width="320">
 </p>
-<p align="center"><em>Figura 9. Montaje del PWM del LED: el LED verde con su resistencia de 330 Ω sobre la protoboard.</em></p>
+<p align="center"><em>Figura 10. Montaje del PWM del LED: el LED verde con su resistencia de 330 Ω sobre la protoboard.</em></p>
 
 ---
 
@@ -446,7 +451,7 @@ flowchart TB
     CNT -- "contador[19:0]" --> CP
     CP -- "pwm" --> OUT(["PIN_74<br/>señal del servo"])
 ```
-<p align="center"><em>Figura 10. Arquitectura del controlador del servo: el contador de periodo, su comparador de reinicio, el codificador de posición, el registro del ancho y el comparador que genera el PWM.</em></p>
+<p align="center"><em>Figura 11. Arquitectura del controlador del servo: el contador de periodo, su comparador de reinicio, el codificador de posición, el registro del ancho y el comparador que genera el PWM.</em></p>
 
 Versión en texto:
 
@@ -538,7 +543,7 @@ En el `.vcd` solo guardamos `posicion`, `pwm` y `ancho_actual`. El reloj y el co
 <p align="center">
   <img src="sim_servo_pwm.png" alt="Simulación en GTKWave del PWM del servo" width="900">
 </p>
-<p align="center"><em>Figura 11. Captura de GTKWave del testbench del servo. <code>posicion</code> se muestra en hexadecimal (2, 3, … E) y cada cambio de posición mueve el flanco de bajada del pulso <code>pwm</code>; un pulso por periodo de 20 ms.</em></p>
+<p align="center"><em>Figura 12. Captura de GTKWave del testbench del servo. <code>posicion</code> se muestra en hexadecimal (2, 3, … E) y cada cambio de posición mueve el flanco de bajada del pulso <code>pwm</code>; un pulso por periodo de 20 ms.</em></p>
 
 ### Conexión del servo
 
@@ -556,7 +561,7 @@ flowchart LR
     SERVO -- "GND (café)" --> GND
     GNDF --- GND
 ```
-<p align="center"><em>Figura 12. Conexión eléctrica: la señal sale de PIN_74 hacia el servo y hacia el LED testigo; la fuente externa de 5 V alimenta el servo y comparte tierra con la FPGA.</em></p>
+<p align="center"><em>Figura 13. Conexión eléctrica: la señal sale de PIN_74 hacia el servo y hacia el LED testigo; la fuente externa de 5 V alimenta el servo y comparte tierra con la FPGA.</em></p>
 
 Versión en texto:
 
@@ -575,7 +580,7 @@ Para no desconectar nada del lab 2, sacamos la señal por el mismo pin del LED v
 <p align="center">
   <img src="montaje_servo.png" alt="Montaje físico del servomotor conectado a la FPGA" width="620">
 </p>
-<p align="center"><em>Figura 13. Montaje del servomotor: el servo (azul) conectado a la protoboard y a la CoreEP4CE6, con la fuente externa de 5 V.</em></p>
+<p align="center"><em>Figura 14. Montaje del servomotor: el servo (azul) conectado a la protoboard y a la CoreEP4CE6, con la fuente externa de 5 V.</em></p>
 
 ### Observación con el servo real
 
