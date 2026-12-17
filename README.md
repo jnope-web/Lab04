@@ -243,7 +243,7 @@ Qué se comprueba en la tabla:
 - En cada detección el LED queda en 1 ese pulso **y el siguiente** (pulsos 5-6, 8-9 y 17-18).
 
 <p align="center">
-  <img src="figs/sim_detector_1011.png" alt="Simulación en GTKWave del detector 1011" width="900">
+  <img src="sim_detector_1011.png" alt="Simulación en GTKWave del detector 1011" width="900">
 </p>
 <p align="center"><em>Figura 3. Captura de GTKWave del testbench de la FSM. <code>bits</code> = 5B35C, <code>pulso</code> cuenta de 1 a 20, <code>detecciones</code> pasa de 0 a 3 y <code>led</code> sube en los pulsos 5, 8 y 17 durante dos ciclos de reloj.</em></p>
 
@@ -260,7 +260,7 @@ Qué se comprueba en la tabla:
 En la prueba se pone el bit con el interruptor 1 y se espera a que L4 encienda (ahí lo lee). Con ON, OFF, ON, ON, el LED verde y L1 se encienden 4 segundos.
 
 <p align="center">
-  <img src="figs/fotos/montaje_fsm.png" alt="Montaje físico de la FSM en la CoreEP4CE6 sobre protoboard" width="300">
+  <img src="montaje_fsm.png" alt="Montaje físico de la FSM en la CoreEP4CE6 sobre protoboard" width="300">
 </p>
 <p align="center"><em>Figura 4. Montaje de la FSM sobre la CoreEP4CE6/DVK601. El LED verde (abajo) se enciende cuando se detecta 1011.</em></p>
 
@@ -397,7 +397,7 @@ Con reinicio activo el contador queda en 0 y LED = 1
 Todos los valores dan lo esperado. Con el reinicio activo el contador se queda en 0, y como 0 < duty, el LED queda encendido fijo; lo mismo se ve en la tarjeta al subir el interruptor del DIP de 2.
 
 <p align="center">
-  <img src="figs/sim_generador_pwm.png" alt="Simulación en GTKWave del generador PWM" width="900">
+  <img src="sim_generador_pwm.png" alt="Simulación en GTKWave del generador PWM" width="900">
 </p>
 <p align="center"><em>Figura 8. Captura de GTKWave del testbench del PWM. <code>k</code> es el valor de duty que se está probando, <code>n</code> cuenta los ciclos de reloj de la ventana de medición (llega a 256) y <code>alto</code> acumula los ciclos con <code>LED</code> en 1.</em></p>
 
@@ -406,7 +406,7 @@ Todos los valores dan lo esperado. Con el reinicio activo el contador se queda e
 Con los interruptores 1 a 4 (el 1 es el bit menos significativo) cambia el brillo del LED verde y de L1. En 0000 están apagados y en 1111 brillan al máximo. Con el DIP de 2 en ON quedan encendidos fijos.
 
 <p align="center">
-  <img src="figs/fotos/montaje_pwm_led.png" alt="Montaje físico del PWM para el LED" width="320">
+  <img src="montaje_pwm_led.png" alt="Montaje físico del PWM para el LED" width="320">
 </p>
 <p align="center"><em>Figura 9. Montaje del PWM del LED: el LED verde con su resistencia de 330 Ω sobre la protoboard.</em></p>
 
@@ -536,7 +536,7 @@ El periodo siempre da 20 ms y los pulsos van de 1 ms a 2 ms. La última prueba c
 En el `.vcd` solo guardamos `posicion`, `pwm` y `ancho_actual`. El reloj y el contador cambian millones de veces y con ellos el archivo quedaba de cientos de MB. La simulación se demora unos 30 segundos porque son unos 380 ms de tiempo simulado a 50 MHz.
 
 <p align="center">
-  <img src="figs/sim_servo_pwm.png" alt="Simulación en GTKWave del PWM del servo" width="900">
+  <img src="sim_servo_pwm.png" alt="Simulación en GTKWave del PWM del servo" width="900">
 </p>
 <p align="center"><em>Figura 11. Captura de GTKWave del testbench del servo. <code>posicion</code> se muestra en hexadecimal (2, 3, … E) y cada cambio de posición mueve el flanco de bajada del pulso <code>pwm</code>; un pulso por periodo de 20 ms.</em></p>
 
@@ -573,7 +573,7 @@ La FPGA solo manda la señal de control; el servo se alimenta con la fuente exte
 Para no desconectar nada del lab 2, sacamos la señal por el mismo pin del LED verde: el cable naranja del servo entra en la fila de la protoboard donde el cable del PIN_74 llega a la resistencia. El LED se queda conectado y nos sirve de testigo: brilla poco porque el pulso está en alto solo entre el 5 % y el 10 % del periodo. El LED con su resistencia toma unos 4 mA cuando la salida está en alto, que la FPGA entrega sin problema, y el servo sigue recibiendo un nivel alto cercano a 3,3 V.
 
 <p align="center">
-  <img src="figs/fotos/montaje_servo.png" alt="Montaje físico del servomotor conectado a la FPGA" width="620">
+  <img src="montaje_servo.png" alt="Montaje físico del servomotor conectado a la FPGA" width="620">
 </p>
 <p align="center"><em>Figura 13. Montaje del servomotor: el servo (azul) conectado a la protoboard y a la CoreEP4CE6, con la fuente externa de 5 V.</em></p>
 
